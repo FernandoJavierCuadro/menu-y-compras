@@ -33,6 +33,7 @@ const PACK_SIZE = {
   picada: 1000,
   aguja: 1000,
   nalga: 1000,
+  peceto: 1000,
   muslo: 1000,
   merluza: 1000,
   chorizo: 1000,
@@ -86,6 +87,12 @@ const SIPC_MAP = {
     rows: [
       { producto: 'Nalga vacuna Sin Hueso - Sin Marca 1 kg.', size: 1000 },
       { producto: 'Paleta vacuna Sin Hueso - Sin Marca 1 kg.', size: 1000 },
+    ],
+  },
+  peceto: {
+    fuente: 'SIPC',
+    rows: [
+      { producto: 'Peceto vacuno Sin Marca 1 kg.', size: 1000 },
     ],
   },
   muslo: {

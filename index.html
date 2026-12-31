@@ -34,8 +34,9 @@ button:disabled{opacity:.5;cursor:default}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;align-items:center;font-size:15px}
 .chips button{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #ffffffa0;text-decoration:line-through}
 .chips button[aria-pressed=true]{background:#f8ddd6;color:#2a1412;text-decoration:none}
-.chips #veg{text-decoration:none}
-.chips #veg[aria-pressed=true]{background:var(--yel);color:#2a1412;font-weight:700;box-shadow:none}
+.chips #veg,.chips #baby{text-decoration:none}
+.chips #veg[aria-pressed=true],.chips #baby[aria-pressed=true]{background:var(--yel);color:#2a1412;font-weight:700;box-shadow:none}
+.baby-note{color:var(--yel);font-size:14px;margin:0 0 10px}
 .sum{background:var(--band);padding-block:16px}
 .sum .r{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:baseline;justify-content:space-between}
 .sum b{font-size:30px;font-weight:800;line-height:1.1;color:var(--yel)}
@@ -111,16 +112,16 @@ const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#
 // id: nombre, sección, unidad, tamaño del envase, precio del envase, fuente, tipo, suelto (se compra por peso)
 const C='Carnicería y pescadería',V='Verdulería',L='Lácteos, huevos y fiambres',A='Almacén',S='SIPC',G='góndola',E='estimado';
 const I={
-picada:['Carne picada',C,'g',1000,379,S,'carne',1],aguja:['Aguja sin hueso',C,'g',1000,379,S,'carne',1],nalga:['Nalga o paleta sin hueso',C,'g',1000,423,S,'carne',1],
-muslo:['Pata y muslo de pollo',C,'g',1000,229,E,'pollo',1],suprema:['Suprema de pollo',C,'g',1000,399,G,'pollo',1],merluza:['Filet de merluza',C,'g',1000,449,G,'pescado',1],chorizo:['Chorizo',C,'g',1000,745,S,'cerdo',1],
-papa:['Papa',V,'g',1000,109,S,'',1],boniato:['Boniato',V,'g',1000,79,G,'',1],cebolla:['Cebolla',V,'g',1000,60,E,'',1],zanahoria:['Zanahoria',V,'g',1000,55,E,'',1],morron:['Morrón',V,'g',1000,190,E,'',1],tomate:['Tomate',V,'g',1000,179,S,'',1],zapallo:['Zapallo',V,'g',1000,89,S,'',1],zapallito:['Zapallitos',V,'g',1000,99,E,'',1],limon:['Limón',V,'g',1000,90,E,'',1],lechuga:['Lechuga',V,'planta',1,47,S],acelga:['Acelga',V,'atado',1,60,E],ajo:['Ajo',V,'cabeza',1,30,E],
-huevo:['Huevos',L,'u',6,115,S],leche:['Leche entera',L,'ml',1000,52,E],manteca:['Manteca',L,'g',200,113,S],muzza:['Muzzarella',L,'g',1000,560,E,'',1],rallado:['Queso rallado',L,'g',80,124,S],jamon:['Jamón cocido',L,'g',1000,777,S,'cerdo',1],tapaemp:['Tapas de empanada',L,'u',20,254,G],tapatarta:['Tapas de tarta',L,'u',2,139,G],
+picada:['Carne picada',C,'g',1000,379,S,'carne',1],aguja:['Aguja sin hueso',C,'g',1000,379,S,'carne',1],nalga:['Nalga o paleta sin hueso',C,'g',1000,423,S,'carne',1],peceto:['Peceto sin hueso',C,'g',1000,484,S,'carne',1],
+muslo:['Pata y muslo de pollo',C,'g',1000,229,E,'pollo',1],suprema:['Suprema de pollo',C,'g',1000,399,G,'pollo',1],merluza:['Filet de merluza',C,'g',1000,449,G,'pescado',1],salmon:['Salmón rosado',C,'g',1000,1290,E,'pescado',1],chorizo:['Chorizo',C,'g',1000,745,S,'cerdo',1],bondiola:['Bondiola de cerdo',C,'g',1000,459,E,'cerdo',1],
+papa:['Papa',V,'g',1000,109,S,'',1],boniato:['Boniato',V,'g',1000,79,G,'',1],cebolla:['Cebolla',V,'g',1000,60,E,'',1],zanahoria:['Zanahoria',V,'g',1000,55,E,'',1],morron:['Morrón',V,'g',1000,190,E,'',1],tomate:['Tomate',V,'g',1000,179,S,'',1],zapallo:['Zapallo',V,'g',1000,89,S,'',1],zapallito:['Zapallitos',V,'g',1000,99,E,'',1],brocoli:['Brócoli',V,'unidad',1,120,E],champinones:['Champiñones',V,'g',200,165,E],palta:['Palta',V,'u',1,95,E],espinaca:['Espinaca',V,'atado',1,75,E],limon:['Limón',V,'g',1000,90,E,'',1],lechuga:['Lechuga',V,'planta',1,47,S],acelga:['Acelga',V,'atado',1,60,E],ajo:['Ajo',V,'cabeza',1,30,E],
+huevo:['Huevos',L,'u',6,115,S],leche:['Leche entera',L,'ml',1000,52,E],crema:['Crema de leche',L,'ml',250,129,E],manteca:['Manteca',L,'g',200,113,S],muzza:['Muzzarella',L,'g',1000,560,E,'',1],ricota:['Ricota',L,'g',300,145,E],rallado:['Queso rallado',L,'g',80,124,S],jamon:['Jamón cocido',L,'g',1000,777,S,'cerdo',1],tapaemp:['Tapas de empanada',L,'u',20,254,G],tapatarta:['Tapas de tarta',L,'u',2,139,G],
 arroz:['Arroz blanco',A,'g',1000,67,S],fideos:['Fideos secos',A,'g',500,64,S],harina:['Harina 0000',A,'g',1000,64,S],polenta:['Harina de maíz (polenta)',A,'g',450,45,S],lentejas:['Lentejas secas',A,'g',450,108,G],porotos:['Porotos frutilla secos',A,'g',500,99,G],garbanzos:['Garbanzos secos',A,'g',1000,211,G],pulpa:['Pulpa de tomate',A,'g',1020,88,S],arvejas:['Arvejas en lata',A,'g',300,47,S],atun:['Atún al natural en lata',A,'g',170,115,E,'pescado'],panrallado:['Pan rallado',A,'g',500,80,E],mayonesa:['Mayonesa',A,'g',500,142,S],levadura:['Levadura seca',A,'g',10,25,E],
 aceite:['Aceite de girasol',A,'ml',900,110,S],sal:['Sal fina',A,'g',500,56,S],especias:['Orégano, pimentón y comino',A,'g',25,70,E]};
 // Cadenas y precio propio de cada una, en el mismo envase de arriba. 0 = no lo informa.
 const ST={disco:'Disco y Devoto',tata:'Ta-Ta',ti:'Tienda Inglesa',dorado:'El Dorado',macro:'Macro'},SK=Object.keys(ST);
 const N='SIPC nov. 2026',W='góndola dic. 2026',Q='góndola, sin fecha',M='calculado del pollo entero';
-const P={picada:[N,379,399,299,0,449],aguja:[N,389,379,0,0,509],nalga:[N,379,399,429,0,531],muslo:[M,206,240,240,0,205],merluza:[N,449,0,449],chorizo:[N,672,0,690,0,326],
+const P={picada:[N,379,399,299,0,449],aguja:[N,389,379,0,0,509],nalga:[N,379,399,429,0,531],peceto:[N,484,469,399,0,645],muslo:[M,206,240,240,0,205],merluza:[N,449,0,449],chorizo:[N,672,0,690,0,326],
 papa:[N,79,85,89,0,69.9],boniato:[Q,79,179],cebolla:[Q,59,99],zanahoria:[W,69,110],morron:[Q,129,139],tomate:[W,119,165],zapallo:[N,59,119,73,0,139.9],lechuga:[N,44,49,49,0,43.9],acelga:[W,0,69],
 huevo:[N,113,122,128,124,121],manteca:[N,104,104,107,103,109],rallado:[N,120,110,139,110,108],jamon:[N,570,690,690,0,765],
 arroz:[N,35,43,58,40,49],fideos:[N,66,64,59,65,58],harina:[N,53,49,59,53,52],polenta:[N,48,49,35,37,31],arvejas:[N,49,55,24,25,26],pulpa:[N,79,99,86,80,73],mayonesa:[N,109,109,119,89,108],aceite:[N,98,103,109,103,102],sal:[N,58,57,60,55,57],
@@ -180,18 +181,35 @@ const R=[
 ['tartaatun','Tarta de atún',50,'tapatarta:.5 atun:85 cebolla:70 morron:40 tomate:100 huevo:1','Rehogá la cebolla y el morrón picados hasta que ablanden.|Sumá el tomate picado y cociná 5 minutos; retirá del fuego y mezclá con el atún escurrido y huevo duro picado.|Forrá una tartera con una tapa, volcá el relleno y cubrí con la otra.|Horneá a 190 °C unos 35 minutos, hasta que dore.'],
 ['pastelpolenta','Pastel de polenta, carne y acelga',55,'polenta:80 picada:110 acelga:.35 cebolla:60 pulpa:120 rallado:15 ajo:.1','Rehogá cebolla y ajo, dorá la picada y sumá la pulpa; cociná 20 minutos.|Herví la acelga 3 minutos, exprimila, picala y mezclala con el tuco.|Prepará la polenta según el paquete.|En una fuente intercalá capas de polenta y relleno, espolvoreá queso rallado y gratiná 15 minutos.'],
 ['pastelpescado','Pastel de pescado con arroz y salsa blanca',55,'merluza:170 arroz:70 leche:150 harina:15 manteca:15 cebolla:60 rallado:15 limon:20','Herví el arroz. Aparte cociná la merluza con cebolla rehogada y limón 8 minutos y desmenuzala.|Prepará una salsa blanca con manteca, harina y leche.|Mezclá la mitad de la salsa blanca con el arroz y la otra mitad con el pescado.|Poné el arroz de base en una fuente, cubrí con el pescado, queso rallado y gratiná 15 minutos.'],
-['croqpescado','Croquetas de pescado al horno',45,'merluza:170 papa:200 huevo:.5 cebolla:50 panrallado:35 limon:25 lechuga:.25','Herví las papas y hacé un puré firme. Cociná la merluza 8 minutos con limón y desmenuzala.|Mezclá el puré con el pescado, cebolla rehogada, huevo y especias.|Armá croquetas y pasalas por pan rallado.|Horneá en asadera aceitada a 200 °C unos 12 minutos por lado y serví con lechuga.']
+['croqpescado','Croquetas de pescado al horno',45,'merluza:170 papa:200 huevo:.5 cebolla:50 panrallado:35 limon:25 lechuga:.25','Herví las papas y hacé un puré firme. Cociná la merluza 8 minutos con limón y desmenuzala.|Mezclá el puré con el pescado, cebolla rehogada, huevo y especias.|Armá croquetas y pasalas por pan rallado.|Horneá en asadera aceitada a 200 °C unos 12 minutos por lado y serví con lechuga.'],
+['salmonhorno','Salmón al horno con papas y brócoli',40,'salmon:180 papa:220 brocoli:.35 limon:30 ajo:.1','Cociná las papas en gajos con aceite 20 minutos a 200 °C.|Sumá los arbolitos de brócoli y los filetes de salmón con limón y ajo.|Horneá 12 a 15 minutos más, hasta que el salmón quede tierno y jugoso.|Serví enseguida con un chorrito de aceite.'],
+['pecetohorno','Peceto al horno con boniatos y ensalada',75,'peceto:200 boniato:220 cebolla:70 ajo:.1 lechuga:.25 tomate:100','Sellá el peceto en sartén u olla con aceite y pasalo a una asadera.|Rodealo con boniatos y cebolla en gajos, ajo y medio vaso de agua.|Horneá tapado 40 minutos a 190 °C y destapá 15 minutos más para dorar.|Cortá en rodajas finas y serví con ensalada de lechuga y tomate.'],
+['bondiola','Bondiola al horno con puré de boniato',80,'bondiola:200 boniato:250 cebolla:70 limon:30 manteca:10 ajo:.1','Condimentá la bondiola con ajo, pimentón y limón y horneá tapada 60 minutos a 180 °C.|Destapá y dorá 15 minutos más.|Herví los boniatos y pisalos con manteca hasta lograr un puré cremoso.|Cortá la bondiola tierna y servila con el puré.'],
+['pollocrema','Pollo a la crema con champiñones y arroz',40,'suprema:180 champinones:100 crema:100 cebolla:60 arroz:80 ajo:.1','Herví el arroz aparte.|Dorá el pollo en cubos y retiralo; en la misma sartén salteá cebolla, ajo y champiñones fileteados.|Volvé el pollo, bajá el fuego y sumá la crema de leche.|Cociná 8 minutos hasta espesar y serví sobre el arroz.'],
+['fideossalmon','Tallarines con salmón y crema',30,'fideos:100 salmon:150 crema:100 cebolla:50 limon:20 ajo:.05','Herví los fideos al dente.|Rehogá cebolla y ajo a fuego suave; sumá el salmón en cubos y cociná 4 minutos.|Agregá la crema y unas gotas de limón, cocinando 3 minutos más sin hervir fuerte.|Mezclá con los fideos y serví enseguida.'],
+['risotto','Risotto cremoso de champiñones y queso',45,'arroz:100 champinones:100 cebolla:60 manteca:20 rallado:25 ajo:.1','Salteá los champiñones fileteados con ajo y reservalos.|Rehogá cebolla en manteca, sumá el arroz y nacaralo 2 minutos.|Agregá agua caliente o caldo de a cucharones, revolviendo unos 18 minutos hasta que quede cremoso.|Sumá los champiñones, un poco más de manteca y el queso rallado fuera del fuego.'],
+['malfatti','Malfatti de espinaca y ricota con salsa',45,'espinaca:.5 ricota:150 huevo:.5 harina:40 pulpa:140 cebolla:50 rallado:20','Blanqueá la espinaca 2 minutos, exprimila muy bien y picala.|Mezclá con ricota, huevo, queso rallado y harina hasta formar una masa blanda.|Armá bolitas y hervilas en agua con sal hasta que floten.|Serví con una salsa rápida de cebolla y pulpa de tomate.'],
+['enssalmon','Bowl de salmón, palta y arroz',30,'salmon:160 arroz:80 palta:.5 tomate:100 zanahoria:50 limon:30','Herví el arroz y dejalo entibiar.|Cociná el salmón en sartén u horno 8 a 10 minutos con limón y desmenuzalo en láminas.|Cortá palta en cubos, tomate y zanahoria rallada.|Armá el bowl con el arroz de base, las verduras y el salmón arriba.'],
+['pecetoplancha','Bifes de peceto con ensalada de palta',30,'peceto:180 palta:.5 tomate:120 lechuga:.25 papa:180 limon:25','Herví o dorá las papas en cubos.|Cociná los bifes de peceto a la plancha bien caliente, 3 minutos por lado.|Armá una ensalada fresca con lechuga, tomate, palta en cubos y limón.|Serví los bifes jugosos con la ensalada y las papas.'],
+['tartabrocoli','Tarta de brócoli, ricota y muzzarella',50,'tapatarta:.5 brocoli:.4 ricota:120 muzza:60 huevo:1 cebolla:60 rallado:10','Herví o cociná al vapor el brócoli 5 minutos y picalo chico.|Rehogá la cebolla y mezclá con el brócoli, ricota, huevos, muzzarella y queso rallado.|Forrá una tartera con la masa y volcá el relleno.|Horneá a 190 °C unos 35 minutos hasta que cuaje y dore.'],
+['purepollo','Puré de papa y zapallo con pollo desmenuzado',40,'muslo:220 papa:180 zapallo:180 zanahoria:50 manteca:10','Herví el pollo en agua con zanahoria 25 minutos hasta que quede bien tierno y desmenuzalo sin huesos ni piel.|Herví papa y zapallo en cubos hasta que estén bien blandos.|Pisá papa, zapallo y zanahoria con manteca o aceite hasta lograr un puré suave.|Serví con el pollo desmenuzado bien húmedo.'],
+['fideoszapallo','Fideos suaves con salsa cremosa de zapallo',30,'fideos:90 zapallo:220 cebolla:50 leche:80 manteca:10 rallado:10','Herví el zapallo con la cebolla en cubos hasta que estén muy tiernos.|Pisá o procesá con la leche y la manteca hasta lograr una salsa cremosa.|Herví los fideos bien tiernos.|Mezclá con la salsa de zapallo y serví tibio con un toque de queso.'],
+['bastonesmerluza','Bastoncitos de boniato y zanahoria con merluza',40,'merluza:170 boniato:180 zanahoria:100 zapallito:100 limon:20','Cortá boniato, zanahoria y zapallito en bastones gruesos y horneá con aceite 20 minutos a 190 °C.|Sumá los filetes de merluza sin espinas con unas gotas de limón.|Horneá 12 minutos más hasta que todo se desarme fácil con los dedos.|Serví tibio.'],
+['guisolentveg','Guisito suave de lentejas, arroz y zapallo',45,'lentejas:60 arroz:50 zapallo:160 zanahoria:60 cebolla:50 pulpa:80','Dejá las lentejas en remojo y colalas.|Rehogá cebolla y zanahoria rallada; sumá zapallo en cubos, lentejas, pulpa y agua.|Cociná 20 minutos, agregá el arroz y seguí 18 minutos más hasta que todo quede bien tierno y cremoso.|Para bebés, podés pisar apenas una parte con tenedor.'],
+['tortillazap','Tortilla blandita de zapallito y huevo',30,'zapallito:220 huevo:2 cebolla:50 papa:120','Cociná zapallito, papa en cubitos chicos y cebolla con aceite tapados hasta que estén bien blandos.|Escurrí el líquido y mezclá con los huevos bien batidos.|Cociná en sartén tapada a fuego bajo 6 minutos por lado, asegurando que el huevo quede completamente cocido.|Cortá en tiras o cubos blandos.']
 ].map(([id,n,min,s,st])=>{const g=Object.fromEntries((s+' aceite:12 sal:3 especias:1').split(' ').map(x=>{const[a,b]=x.split(':');return[a,+b]}));const k=Object.keys(g);
  return{id,n,min,g,st:st.split('|'),kinds:[...new Set(k.map(i=>I[i][6]).filter(Boolean))]}});
-const RB=Object.fromEntries(R.map(r=>[r.id,r])),K={carne:'Carne vacuna',pollo:'Pollo',pescado:'Pescado',cerdo:'Chorizo y jamón'};
+const BABY=new Set(['pollohorno','arrozpollo','pastel','polentatuco','polentaver','merluza','zaprell','noquis','tartazap','tartaarroz','fideosblanca','fideosveg','crumblever','pastelpescado','salmonhorno','bondiola','fideossalmon','tartabrocoli','purepollo','fideoszapallo','bastonesmerluza','guisolentveg','tortillazap']);
+R.forEach(r=>r.baby=BABY.has(r.id));
+const RB=Object.fromEntries(R.map(r=>[r.id,r])),K={carne:'Carne vacuna',pollo:'Pollo',pescado:'Pescado',cerdo:'Cerdo y fiambres'};
 const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
-let S0={days:5,people:2,budget:2500,meals:1,start:iso(new Date()),off:[],plan:[],own:['aceite','sal','especias'],got:[],prices:{},store:'',v:2};
+let S0={days:5,people:2,budget:2500,meals:1,start:iso(new Date()),off:[],baby:false,plan:[],own:['aceite','sal','especias'],got:[],prices:{},store:'',v:2};
 let s=S0,prev=null,open=new Set();
 const price=(i,st=s.store)=>(st&&(s.prices[st+':'+i]?.p||own(i,st)))||(s.prices[i]?.p??med(i));
 const has=(i,st)=>!!(s.prices[st+':'+i]||own(i,st));
 const src=i=>{const st=s.store,o=st&&s.prices[st+':'+i];if(o)return o.f;if(st&&own(i,st))return ST[st]+', '+chainSrc(i,st);const g=s.prices[i];if(g)return g.f;const ks=SK.filter(k=>own(i,k));return ks.length>1?`promedio de ${ks.length} cadenas`:ks.length===1?ST[ks[0]]+', '+chainSrc(i,ks[0]):I[i][5]};
 const fix=o=>{if((o.v||1)<2){o.prices={...o.prices};delete o.prices.garbanzos;delete o.prices.tapatarta;o.v=2}return o};
-const pool=()=>R.filter(r=>!r.kinds.some(k=>s.off.includes(k)));
+const pool=()=>R.filter(r=>!r.kinds.some(k=>s.off.includes(k))&&(!s.baby||r.baby));
 function need(ids){const o={};for(const id of ids)for(const[i,q]of Object.entries(RB[id].g))o[i]=(o[i]||0)+q*s.people;return o}
 function buy(i,q,st=s.store){const[, ,u,pk,,, ,loose]=I[i];if(loose){const g=Math.ceil(q/50-1e-6)*50;return{q:g,c:g/pk*price(i,st)}}const n=Math.ceil(q/pk-1e-6);return{n,q:n*pk,c:n*price(i,st)}}
 function total(ids){let t=0;const n=need(ids);for(const i in n)if(!s.own.includes(i))t+=buy(i,n[i]).c;return t}
@@ -219,14 +237,14 @@ function dayName(x){const[y,m,d]=s.start.split('-').map(Number),t=new Date(y,m-1
 function draw(){const fid=document.activeElement?.id;
  $('d').textContent=s.days;$('p').textContent=s.people;if(fid!=='bud')$('bud').value=s.budget;$('meals').value=s.meals;$('start').value=s.start;$('store').value=s.store;$('undo').hidden=!prev;
  const veg=Object.keys(K).every(k=>s.off.includes(k));
- $('chips').innerHTML='<span>Incluir</span>'+Object.entries(K).map(([k,n])=>`<button id="k-${k}" data-k="${k}" aria-pressed="${!s.off.includes(k)}">${n}</button>`).join('')+`<button id="veg" data-veg="1" aria-pressed="${veg}">Modo vegetariano</button>`;
+ $('chips').innerHTML='<span>Incluir</span>'+Object.entries(K).map(([k,n])=>`<button id="k-${k}" data-k="${k}" aria-pressed="${!s.off.includes(k)}">${n}</button>`).join('')+`<button id="veg" data-veg="1" aria-pressed="${veg}">Modo vegetariano</button><button id="baby" data-baby="1" aria-pressed="${!!s.baby}">Apto bebés</button>`;
  const t=total(s.plan.map(m=>m.id)),B=s.budget,d=B-t,np=s.plan.length*s.people;
  $('tot').textContent=fmt(t)+' de '+fmt(B);
  $('msg').textContent=(d>=0?'Te sobran '+fmt(d):'Te pasás por '+fmt(-d)+'. Tocá “Armar menú” para buscar algo más barato')+'. Son '+fmt(t/np)+' por plato.';
  $('bar').className='bar'+(d<0?' over':'');$('bar').firstChild.style.width=Math.min(100,B?t/B*100:100)+'%';
- $('menu').innerHTML=s.plan.map((m,x)=>{const r=RB[m.id];return`<article class="meal"><p class="day">${esc(dayName(x))}</p><h3>${r.n}</h3><p class="meta">${r.min} minutos, unos ${fmt(portion(r)*s.people)} de ingredientes${r.kinds.length?'':', sin carne'}</p>
+ $('menu').innerHTML=s.plan.map((m,x)=>{const r=RB[m.id];return`<article class="meal"><p class="day">${esc(dayName(x))}</p><h3>${r.n}</h3><p class="meta">${r.min} minutos, unos ${fmt(portion(r)*s.people)} de ingredientes${r.kinds.length?'':', sin carne'}${s.baby?', apto bebés':''}</p>
 <div class="act"><button id="o${x}" data-o="${x}">Cambiar</button><button id="l${x}" data-l="${x}" aria-pressed="${!!m.lock}">${m.lock?'Fijado':'Fijar'}</button></div>
-<details data-x="${x}" ${open.has(x)?'open':''}><summary>Ver receta</summary><ul>${Object.entries(r.g).map(([i,q])=>`<li>${I[i][0]}${i==='sal'||i==='especias'?', a gusto':': '+qty(i,q*s.people)}</li>`).join('')}</ul><ol>${r.st.map(a=>`<li>${a}</li>`).join('')}</ol>
+<details data-x="${x}" ${open.has(x)?'open':''}><summary>Ver receta</summary>${s.baby?'<p class="baby-note">Sin sal ni picantes para el bebé: separá su porción antes de salar y serví en trozos blandos o puré.</p>':''}<ul>${Object.entries(r.g).map(([i,q])=>`<li>${I[i][0]}${i==='sal'?(s.baby?', solo para adultos (sin sal para el bebé)':', a gusto'):i==='especias'?', a gusto':': '+qty(i,q*s.people)}</li>`).join('')}</ul><ol>${r.st.map(a=>`<li>${a}</li>`).join('')}</ol>
 <label class="meta" for="s${x}">Elegir otra receta</label><select id="s${x}" data-s="${x}">${pool().map(q=>`<option value="${q.id}" ${q.id===m.id?'selected':''}>${q.n} (${fmt(portion(q)*s.people)})</option>`).join('')}</select></details></article>`}).join('');
  const ls=lines(),on=ls.filter(a=>!s.own.includes(a.i)),ow=ls.filter(a=>s.own.includes(a.i));
  const cs=SK.map(k=>({k,t:on.reduce((a,x)=>a+buy(x.i,x.q,k).c,0),n:on.filter(x=>has(x.i,k)).length})).sort((a,b)=>a.t-b.t),mx=Math.max(...cs.map(c=>c.t),1);
@@ -238,7 +256,7 @@ function draw(){const fid=document.activeElement?.id;
 
 // Guardado en este navegador.
 const save=()=>{try{localStorage.setItem('menu-v1',JSON.stringify(s))}catch{}};
-const snap=()=>{prev=JSON.stringify({plan:s.plan,days:s.days,meals:s.meals,off:s.off,got:s.got})};
+const snap=()=>{prev=JSON.stringify({plan:s.plan,days:s.days,meals:s.meals,off:s.off,baby:s.baby,got:s.got})};
 const done=()=>{draw();save()};
 try{const o=JSON.parse(localStorage.getItem('menu-v1'));if(o){delete o.dirty;delete o.base;s=fix({...S0,v:1,...o})}}catch{}
 $('store').innerHTML='<option value="">Promedio de todos</option>'+SK.map(k=>`<option value="${k}">${ST[k]}</option>`).join('');
@@ -255,6 +273,7 @@ $('go').onclick=()=>{snap();const f=s.plan.map((m,x)=>m.lock?-1:x).filter(x=>x>=
 $('undo').onclick=()=>{Object.assign(s,JSON.parse(prev));prev=null;done()};
 let prevOff=[];
 $('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.baby){snap();s.baby=!s.baby;fit();done();return}
  if(b.dataset.veg){snap();const all=Object.keys(K),veg=all.every(k=>s.off.includes(k));if(veg){s.off=prevOff.filter(k=>all.includes(k))}else{prevOff=s.off.slice();s.off=all}fit();done();return}
  const k=b.dataset.k;if(!k)return;snap();s.off=s.off.includes(k)?s.off.filter(a=>a!==k):[...s.off,k];fit();done()};
 $('menu').onclick=e=>{const{o,l}=e.target.dataset;
