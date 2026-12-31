@@ -1,0 +1,541 @@
+{
+  "actualizado": "2026-12-30",
+  "informe": {
+    "url": "https://www.precios.uy/noviembre-2026/",
+    "etiqueta": "noviembre 2026",
+    "fecha": "2026-11-30"
+  },
+  "precios": {
+    "picada": {
+      "disco": {
+        "precio": 379,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "tata": {
+        "precio": 399,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "ti": {
+        "precio": 299,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "macro": {
+        "precio": 449,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      }
+    },
+    "aguja": {
+      "disco": {
+        "precio": 389,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "tata": {
+        "precio": 379,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "macro": {
+        "precio": 509,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      }
+    },
+    "nalga": {
+      "disco": {
+        "precio": 379,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "tata": {
+        "precio": 399,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "ti": {
+        "precio": 429,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "macro": {
+        "precio": 531,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      }
+    },
+    "muslo": {
+      "disco": {
+        "precio": 205.9,
+        "fuente": "SIPC (pollo entero × 1,15)",
+        "fecha": "2026-11-30"
+      },
+      "tata": {
+        "precio": 240.4,
+        "fuente": "SIPC (pollo entero × 1,15)",
+        "fecha": "2026-11-30"
+      },
+      "ti": {
+        "precio": 240.4,
+        "fuente": "SIPC (pollo entero × 1,15)",
+        "fecha": "2026-11-30"
+      },
+      "macro": {
+        "precio": 204.9,
+        "fuente": "SIPC (pollo entero × 1,15)",
+        "fecha": "2026-11-30"
+      }
+    },
+    "merluza": {
+      "ti": {
+        "precio": 449,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      }
+    },
+    "chorizo": {
+      "disco": {
+        "precio": 672,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "ti": {
+        "precio": 690,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "macro": {
+        "precio": 326.4,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      }
+    },
+    "papa": {
+      "disco": {
+        "precio": 79,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "tata": {
+        "precio": 109,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "ti": {
+        "precio": 89,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "macro": {
+        "precio": 69.9,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      }
+    },
+    "tomate": {
+      "disco": {
+        "precio": 199,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "tata": {
+        "precio": 209,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "ti": {
+        "precio": 219,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "macro": {
+        "precio": 189.9,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      }
+    },
+    "zapallo": {
+      "ti": {
+        "precio": 73,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "macro": {
+        "precio": 139.9,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      }
+    },
+    "lechuga": {
+      "disco": {
+        "precio": 44,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "tata": {
+        "precio": 45,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "ti": {
+        "precio": 49,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "macro": {
+        "precio": 43.9,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      }
+    },
+    "huevo": {
+      "disco": {
+        "precio": 113,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "tata": {
+        "precio": 122,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "ti": {
+        "precio": 128,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "dorado": {
+        "precio": 124,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "macro": {
+        "precio": 121.3,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      }
+    },
+    "manteca": {
+      "disco": {
+        "precio": 104,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "tata": {
+        "precio": 104,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "ti": {
+        "precio": 107,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "dorado": {
+        "precio": 103,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "macro": {
+        "precio": 109.3,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      }
+    },
+    "rallado": {
+      "disco": {
+        "precio": 120,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "tata": {
+        "precio": 110,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "ti": {
+        "precio": 139,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "dorado": {
+        "precio": 109.9,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "macro": {
+        "precio": 107.7,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      }
+    },
+    "jamon": {
+      "disco": {
+        "precio": 570,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "tata": {
+        "precio": 690,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "ti": {
+        "precio": 690,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "macro": {
+        "precio": 764.6,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      }
+    },
+    "arroz": {
+      "disco": {
+        "precio": 35,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "tata": {
+        "precio": 43,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "ti": {
+        "precio": 58,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "dorado": {
+        "precio": 39.9,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "macro": {
+        "precio": 49.1,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      }
+    },
+    "fideos": {
+      "disco": {
+        "precio": 66,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "tata": {
+        "precio": 64,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "ti": {
+        "precio": 59,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "dorado": {
+        "precio": 63,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "macro": {
+        "precio": 57.7,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      }
+    },
+    "harina": {
+      "disco": {
+        "precio": 53,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "tata": {
+        "precio": 49,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "ti": {
+        "precio": 59,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "dorado": {
+        "precio": 53,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "macro": {
+        "precio": 52.4,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      }
+    },
+    "polenta": {
+      "disco": {
+        "precio": 48,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "tata": {
+        "precio": 49,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "ti": {
+        "precio": 35,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "dorado": {
+        "precio": 37,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "macro": {
+        "precio": 31.2,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      }
+    },
+    "pulpa": {
+      "disco": {
+        "precio": 75,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "tata": {
+        "precio": 99,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "ti": {
+        "precio": 86,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "dorado": {
+        "precio": 79.9,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "macro": {
+        "precio": 72.5,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      }
+    },
+    "arvejas": {
+      "disco": {
+        "precio": 38.7,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "tata": {
+        "precio": 43.4,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "ti": {
+        "precio": 24,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "dorado": {
+        "precio": 24.9,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "macro": {
+        "precio": 26.3,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      }
+    },
+    "mayonesa": {
+      "disco": {
+        "precio": 109,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "tata": {
+        "precio": 109,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "ti": {
+        "precio": 119,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "dorado": {
+        "precio": 89,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "macro": {
+        "precio": 108.3,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      }
+    },
+    "aceite": {
+      "disco": {
+        "precio": 98,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "tata": {
+        "precio": 103,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "ti": {
+        "precio": 109,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "dorado": {
+        "precio": 103,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "macro": {
+        "precio": 101.9,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      }
+    },
+    "sal": {
+      "disco": {
+        "precio": 58,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "tata": {
+        "precio": 57,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "ti": {
+        "precio": 60,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "dorado": {
+        "precio": 55,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      },
+      "macro": {
+        "precio": 56.6,
+        "fuente": "SIPC",
+        "fecha": "2026-11-30"
+      }
+    }
+  }
+}
