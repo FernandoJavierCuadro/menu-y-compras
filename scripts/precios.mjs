@@ -521,19 +521,21 @@ async function main() {
     }
 
     for (const [chainKey, cols] of Object.entries(chainCols)) {
-      let best = Infinity;
+      const brandPrices = [];
       for (const { row, size } of matchedRows) {
+        let brandBest = Infinity;
         for (const col of cols) {
           const rawPrice = parsePrice(row[col]);
           if (rawPrice == null) continue;
           const converted = rawPrice * (targetPack / size) * (spec.mult || 1);
-          if (converted < best) best = converted;
+          if (converted < brandBest) brandBest = converted;
         }
+        if (Number.isFinite(brandBest)) brandPrices.push(brandBest);
       }
 
       const prevEntry = prevPrecios[ing]?.[chainKey];
 
-      if (!Number.isFinite(best)) {
+      if (!brandPrices.length) {
         if (prevEntry) {
           nextPrecios[ing][chainKey] = prevEntry;
           keptCount++;
@@ -542,7 +544,10 @@ async function main() {
         continue;
       }
 
-      const newPrice = roundPrice(best);
+      // Usa la tercera marca más barata (o la más cercana si la cadena informa menos de 3).
+      brandPrices.sort((a, b) => a - b);
+      const selected = brandPrices[Math.min(2, brandPrices.length - 1)];
+      const newPrice = roundPrice(selected);
       if (prevEntry && prevEntry.precio > 0) {
         const ratio = newPrice / prevEntry.precio;
         if (ratio < 0.5 || ratio > 2) {

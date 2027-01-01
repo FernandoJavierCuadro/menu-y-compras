@@ -339,7 +339,7 @@ $('reset').onclick=()=>{s.prices={};done()};
   if(data.informe?.url&&data.informe?.etiqueta){
    const u=/^https:\/\//.test(data.informe.url)?data.informe.url:'https://www.precios.uy/';
    const act=data.actualizado?` Última revisión: ${esc(fmtDate(data.actualizado))}.`:'';
-   $('pnote').innerHTML=`Almacén, carnes, lácteos y verduras principales salen de la <a href="${esc(u)}">planilla oficial por cadena de ${esc(data.informe.etiqueta)}</a> (SIPC, Ministerio de Economía), con la marca más barata de cada una.${act} Cuando una cadena no informa un producto, se usa el promedio de las otras. Lo que dice “estimado” conviene confirmarlo.`;
+   $('pnote').innerHTML=`Almacén, carnes, lácteos y verduras principales salen de la <a href="${esc(u)}">planilla oficial por cadena de ${esc(data.informe.etiqueta)}</a> (SIPC, Ministerio de Economía), tomando la tercera marca más barata de cada una (o la más cercana si informa menos de tres).${act} Cuando una cadena no informa un producto, se usa el promedio de las otras. Lo que dice “estimado” conviene confirmarlo.`;
   }
   draw();
  }catch{}
