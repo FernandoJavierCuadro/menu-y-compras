@@ -87,7 +87,7 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
 </style>
 <main class="w cols">
 <section><h2>El menú</h2><div id="menu"></div></section>
-<section><h2>Dónde comprar</h2><p class="meta" style="margin-top:6px">Esta misma lista en cada cadena. Tocá una para usar sus precios.</p><ul class="cmp" id="cmp"></ul><div class="hd"><h2>La lista</h2><button id="copy">Copiar lista</button></div><p class="meta">Tocá “Tengo” en lo que ya hay en casa y deja de sumar.</p><div id="list"></div></section>
+<section><h2>Dónde comprar</h2><p class="meta" style="margin-top:6px">Esta misma lista en cada cadena. Tocá una para usar sus precios.</p><ul class="cmp" id="cmp"></ul><div class="hd"><h2>La lista</h2><div class="act" style="margin-top:0"><button id="sharelist">Compartir lista</button><button id="copy">Copiar lista</button></div></div><p class="meta">Tocá “Tengo” en lo que ya hay en casa y deja de sumar.</p><div id="list"></div></section>
 </main>
 
 <style>
@@ -274,7 +274,7 @@ function draw(){const fid=document.activeElement?.id;
  $('msg').textContent=(d>=0?'Te sobran '+fmt(d):'Te pasás por '+fmt(-d)+'. Tocá “Armar menú” para buscar algo más barato')+'. Son '+fmt(t/np)+' por plato.';
  $('bar').className='bar'+(d<0?' over':'');$('bar').firstChild.style.width=Math.min(100,B?t/B*100:100)+'%';
  $('menu').innerHTML=s.plan.map((m,x)=>{const r=RB[m.id];return`<article class="meal"><p class="day">${esc(dayName(x))}</p><h3>${r.n}</h3><p class="meta">${r.min} minutos, unos ${fmt(portion(r)*s.people)} de ingredientes${r.kinds.length?'':', sin carne'}${s.baby?', apto bebés':''}</p>
-<div class="act"><button id="o${x}" data-o="${x}">Cambiar</button><button id="l${x}" data-l="${x}" aria-pressed="${!!m.lock}">${m.lock?'Fijado':'Fijar'}</button></div>
+<div class="act"><button id="o${x}" data-o="${x}">Cambiar</button><button id="l${x}" data-l="${x}" aria-pressed="${!!m.lock}">${m.lock?'Fijado':'Fijar'}</button><button id="sh${x}" data-sh="${x}" aria-label="Compartir ${esc(r.n)}">Compartir</button></div>
 <details data-x="${x}" ${open.has(x)?'open':''}><summary>Ver receta</summary>${s.baby?'<p class="baby-note">Sin sal ni picantes para el bebé: separá su porción antes de salar y serví en trozos blandos o puré.</p>':''}<ul>${Object.entries(r.g).map(([i,q])=>`<li>${I[i][0]}${i==='sal'?(s.baby?', solo para adultos (sin sal para el bebé)':', a gusto'):i==='especias'?', a gusto':': '+qty(i,q*s.people)}</li>`).join('')}</ul><ol>${r.st.map(a=>`<li>${a}</li>`).join('')}</ol>
 <label class="meta" for="s${x}">Elegir otra receta</label><select id="s${x}" data-s="${x}">${pool().map(q=>`<option value="${q.id}" ${q.id===m.id?'selected':''}>${q.n} (${fmt(portion(q)*s.people)})</option>`).join('')}</select></details></article>`}).join('');
  const ls=lines(),on=ls.filter(a=>!s.own.includes(a.i)),ow=ls.filter(a=>s.own.includes(a.i));
@@ -307,15 +307,28 @@ $('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.baby){snap();s.baby=!s.baby;fit();done();return}
  if(b.dataset.veg){snap();const all=Object.keys(K),veg=all.every(k=>s.off.includes(k));if(veg){s.off=prevOff.filter(k=>all.includes(k))}else{prevOff=s.off.slice();s.off=all}fit();done();return}
  const k=b.dataset.k;if(!k)return;snap();s.off=s.off.includes(k)?s.off.filter(a=>a!==k):[...s.off,k];fit();done()};
-$('menu').onclick=e=>{const{o,l}=e.target.dataset;
+const recipeText=r=>{const ing=Object.entries(r.g).map(([i,q])=>`- ${I[i][0]}: ${i==='sal'?(s.baby?'solo para adultos (sin sal para el bebé)':'a gusto'):i==='especias'?'a gusto':qty(i,q*s.people)}`).join('\n');
+ const steps=r.st.map((a,i)=>`${i+1}. ${a}`).join('\n');
+ const note=s.baby?'\nSin sal ni picantes para el bebé: separá su porción antes de salar.\n':'';
+ return`${r.n} (para ${s.people} ${s.people===1?'persona':'personas'}, ${r.min} min)${note}\n\nIngredientes:\n${ing}\n\nPasos:\n${steps}`};
+const listText=()=>{const on=lines().filter(a=>!s.own.includes(a.i));
+ const head=`Lista de compras (${s.days} ${s.days===1?'día':'días'}, ${s.people} ${s.people===1?'persona':'personas'}${s.store?', '+ST[s.store]:''})`;
+ const body=[C,V,L,A].map(c=>{const g=on.filter(a=>I[a.i][1]===c);return g.length?c+'\n'+g.map(a=>`- ${I[a.i][0]}: ${buyTxt(a.i,a.b)} (${fmt(a.b.c)})`).join('\n'):''}).filter(Boolean).join('\n\n');
+ return`${head}\n\n${body}\n\nTotal: ${fmt(on.reduce((a,b)=>a+b.b.c,0))}`};
+async function shareText(title,text,btn,label){
+ if(navigator.share){try{await navigator.share({title,text});return}catch(e){if(e?.name==='AbortError')return}}
+ let ok=1;try{await navigator.clipboard.writeText(text)}catch{ok=0}
+ if(btn){btn.textContent=ok?'Copiada':'No se pudo compartir';setTimeout(()=>{if(btn.isConnected)btn.textContent=label},2000)}}
+$('menu').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{o,l,sh}=b.dataset;
  if(l!=null){s.plan[l].lock=!s.plan[l].lock;done()}
- if(o!=null){snap();const ids=s.plan.map(m=>m.id),j={};const c=pool().filter(r=>r.id!==ids[o]).map(r=>{j[r.id]=Math.random()*60;const n=ids.slice();n[o]=r.id;return[score(n,j),r.id]}).sort((a,b)=>a[0]-b[0]);if(c[0])s.plan[o]={id:c[0][1],lock:false};done()}};
+ if(o!=null){snap();const ids=s.plan.map(m=>m.id),j={};const c=pool().filter(r=>r.id!==ids[o]).map(r=>{j[r.id]=Math.random()*60;const n=ids.slice();n[o]=r.id;return[score(n,j),r.id]}).sort((a,b)=>a[0]-b[0]);if(c[0])s.plan[o]={id:c[0][1],lock:false};done()}
+ if(sh!=null){const r=RB[s.plan[sh].id];if(r)shareText(r.n,recipeText(r),b,'Compartir')}};
 $('menu').onchange=e=>{const x=e.target.dataset.s;if(x!=null){snap();s.plan[x]={id:e.target.value,lock:true};done()}};
 $('menu').addEventListener('toggle',e=>{const x=+e.target.dataset.x;e.target.open?open.add(x):open.delete(x)},true);
 $('list').onclick=e=>{const h=e.target.dataset.h;if(h){s.own=s.own.includes(h)?s.own.filter(a=>a!==h):[...s.own,h];done()}};
 $('list').onchange=e=>{const g=e.target.dataset.g;if(g){s.got=s.got.includes(g)?s.got.filter(a=>a!==g):[...s.got,g];done()}};
-$('copy').onclick=async()=>{const on=lines().filter(a=>!s.own.includes(a.i));const t=[C,V,L,A].map(c=>{const g=on.filter(a=>I[a.i][1]===c);return g.length?c+'\n'+g.map(a=>`- ${I[a.i][0]}: ${buyTxt(a.i,a.b)} (${fmt(a.b.c)})`).join('\n'):''}).filter(Boolean).join('\n\n')+'\n\nTotal: '+fmt(on.reduce((a,b)=>a+b.b.c,0));
- let ok=1;try{await navigator.clipboard.writeText(t)}catch{ok=0}$('copy').textContent=ok?'Copiada':'No se pudo copiar';setTimeout(()=>$('copy').textContent='Copiar lista',2000)};
+$('sharelist').onclick=()=>shareText('Lista de compras',listText(),$('sharelist'),'Compartir lista');
+$('copy').onclick=async()=>{let ok=1;try{await navigator.clipboard.writeText(listText())}catch{ok=0}$('copy').textContent=ok?'Copiada':'No se pudo copiar';setTimeout(()=>$('copy').textContent='Copiar lista',2000)};
 $('grid').onchange=e=>{const i=e.target.dataset.p,v=+e.target.value;if(i){if(v>0)s.prices[s.store?s.store+':'+i:i]={p:v,f:'corregido por vos'};else e.target.value=price(i);done()}};
 $('reset').onclick=()=>{s.prices={};done()};
 
